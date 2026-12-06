@@ -206,7 +206,7 @@ const projectGroups = categoryIds.map((id) => ({
   .nav-pill a.is-active {
     background: var(--bg);
     color: var(--heading);
-    box-shadow: 0 1px 0 rgb(36 66 58 / 0.06), 0 6px 14px -8px rgb(36 66 58 / 0.35);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 6px 14px -8px rgb(0 0 0 / 0.6);
   }
 
   .actions {
@@ -242,7 +242,7 @@ const projectGroups = categoryIds.map((id) => ({
   .lang-switch a[aria-current='page'] {
     background: var(--bg);
     color: var(--heading);
-    box-shadow: 0 1px 0 rgb(36 66 58 / 0.06), 0 6px 14px -8px rgb(36 66 58 / 0.35);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 6px 14px -8px rgb(0 0 0 / 0.6);
   }
 
   .cta:hover :global(svg) { transform: translateY(2px); }
@@ -318,10 +318,9 @@ const projectGroups = categoryIds.map((id) => ({
   const root = document.documentElement;
   const header = document.querySelector<HTMLElement>('[data-header]');
 
-  // Theme: explicit choice wins, otherwise follow the OS
+  // Theme: explicit choice wins, otherwise dark (the default of this palette)
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (mq.matches ? 'dark' : 'light');
+  const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? 'dark';
   const syncTheme = () => {
     if (!toggle) return;
     const t = current();
@@ -334,7 +333,6 @@ const projectGroups = categoryIds.map((id) => ({
     try { localStorage.setItem('jvpl-theme', next); } catch {}
     syncTheme();
   });
-  mq.addEventListener('change', syncTheme);
   syncTheme();
 
   // Header surface once the page scrolls

@@ -1,42 +1,55 @@
 /*
   JasperVPL v2 design tokens and base styles.
-  Source of truth: "Brand Guidelines JasperVPL v2" (17 Oct 2026).
-  Contrast ratios below were computed (WCAG 2.x relative luminance), not copied from the guidelines.
+  Layout and type follow "Brand Guidelines JasperVPL v2" (17 Oct 2026).
+  Colours: "oscuro" variant, palette taken from the kinetic experiment (branch v2-impeccable):
+  near-black ground, warm paper text, one electric accent. Dark is the default; light is opt-in.
+  Contrast ratios below were computed (WCAG 2.x relative luminance), not copied.
 */
 
 :root {
-  /* Palette: Old Money clasico */
-  --green: #3A604F;         /* primary: logo, CTA, links, emphasis */
-  --green-deep: #24423A;    /* titles, hover, banners, code blocks */
-  --vanilla: #F7F1E1;       /* page background, text on green */
-  --vanilla-light: #FBF7EC; /* cards and surfaces */
-  --beige: #E6DAC0;         /* borders, dividers */
-  --ink: #1F2A25;           /* body text, 13.2:1 on vanilla */
-  --gold-old: #B08D57;      /* decorative only: lines, icons. 2.7:1, never text */
-  --gold-text: #8A6A38;     /* labels. 4.67:1 on vanilla-light, only 4.43:1 on vanilla */
-  --gold-light: #C9A96A;    /* accents on green only. 4.89:1 on green-deep, 1.99:1 on vanilla */
-  --night: #15221C;         /* optional dark mode background */
+  /* Palette */
+  --ink-0: #0C0D10;          /* page ground */
+  --ink-1: #15171C;          /* raised surface, deep panels */
+  --ink-2: #1E2128;          /* hover surface */
+  --paper: #EEEAE2;          /* text, 16.4:1 on ink-0 */
+  --paper-light: #F7F4EE;    /* light-mode surfaces */
+  --paper-dim: #A6A8AE;      /* secondary text, 8.1:1 on ink-0, 7.5:1 on ink-1 */
+  --volt: #7C8CFF;           /* electric accent, 6.5:1 on ink-0, 6.0:1 on ink-1 */
+  --volt-deep: #4B5BEA;      /* decorative on dark, chip fills */
+  --volt-ink: #3D4BD6;       /* accent as text on paper, 5.5:1 */
 
-  /* Semantic roles (light) */
-  --bg: var(--vanilla);
-  --surface: var(--vanilla-light);
-  --border: var(--beige);
-  --text: var(--ink);
-  --text-muted: #4A5751;    /* softened ink, 6.7:1 on vanilla */
-  --heading: var(--green-deep);
-  --emphasis: var(--green);
-  --label: var(--gold-text);
-  --label-bg: var(--vanilla-light); /* keeps gold labels above 4.5:1 */
-  --decor: var(--gold-old);
-  --logo: var(--green);
-  --btn-bg: var(--green);
-  --btn-fg: var(--vanilla);
-  --btn-bg-hover: var(--green-deep);
-  --btn-outline: var(--green);
-  --glass: rgb(251 247 236 / 0.94);
-  --glass-border: var(--beige);
-  --shadow-soft: 0 1px 0 rgb(36 66 58 / 0.04), 0 22px 44px -26px rgb(36 66 58 / 0.32);
-  --shadow-lift: 0 2px 0 rgb(36 66 58 / 0.04), 0 34px 60px -30px rgb(36 66 58 / 0.42);
+  /* Legacy names, remapped so components that use them directly follow the new palette */
+  --green: var(--volt);
+  --green-deep: var(--ink-1);
+  --vanilla: var(--paper);
+  --vanilla-light: var(--paper-light);
+  --beige: var(--paper-dim);
+  --ink: var(--ink-0);
+  --gold-old: var(--volt-deep);
+  --gold-text: var(--paper-dim);
+  --gold-light: var(--volt);
+  --night: var(--ink-0);
+
+  /* Semantic roles (dark, default) */
+  --bg: var(--ink-0);
+  --surface: var(--ink-1);
+  --border: rgb(238 234 226 / 0.12);
+  --text: var(--paper);
+  --text-muted: var(--paper-dim);
+  --heading: var(--paper);
+  --emphasis: var(--volt);
+  --label: var(--paper-dim);
+  --label-bg: transparent;
+  --decor: var(--volt);
+  --logo: var(--paper);
+  --btn-bg: var(--volt);
+  --btn-fg: var(--ink-0);
+  --btn-bg-hover: var(--paper);
+  --btn-outline: var(--paper);
+  --glass: rgb(12 13 16 / 0.82);
+  --glass-border: rgb(238 234 226 / 0.1);
+  --shadow-soft: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  --shadow-lift: 0 36px 64px -30px rgb(0 0 0 / 0.9);
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -50,52 +63,31 @@
   --gutter: clamp(16px, 4vw, 40px);
   --header-h: 80px;
 
-  color-scheme: light;
-}
-
-/* Dark mode (optional per guidelines): #15221C background, vanilla text, light-gold accents */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: var(--night);
-    --surface: var(--green-deep);
-    --border: rgb(247 241 225 / 0.14);
-    --text: var(--vanilla);
-    --text-muted: #C2C2B2;
-    --heading: var(--vanilla);
-    --emphasis: var(--gold-light);
-    --label: var(--gold-light);
-    --label-bg: transparent;
-    --decor: var(--gold-light);
-    --logo: var(--vanilla);
-    --btn-bg-hover: var(--green-deep);
-    --btn-outline: var(--vanilla);
-    --glass: rgb(36 66 58 / 0.92);
-    --glass-border: rgb(247 241 225 / 0.16);
-    --shadow-soft: 0 22px 44px -26px rgb(0 0 0 / 0.7);
-    --shadow-lift: 0 34px 60px -30px rgb(0 0 0 / 0.8);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: var(--night);
-  --surface: var(--green-deep);
-  --border: rgb(247 241 225 / 0.14);
-  --text: var(--vanilla);
-  --text-muted: #C2C2B2;
-  --heading: var(--vanilla);
-  --emphasis: var(--gold-light);
-  --label: var(--gold-light);
-  --label-bg: transparent;
-  --decor: var(--gold-light);
-  --logo: var(--vanilla);
-  --btn-bg-hover: var(--green-deep);
-  --btn-outline: var(--vanilla);
-  --glass: rgb(36 66 58 / 0.92);
-  --glass-border: rgb(247 241 225 / 0.16);
-  --shadow-soft: 0 22px 44px -26px rgb(0 0 0 / 0.7);
-  --shadow-lift: 0 34px 60px -30px rgb(0 0 0 / 0.8);
   color-scheme: dark;
+}
+
+/* Light mode (opt-in via the theme toggle): paper ground, ink text, deeper accent */
+:root[data-theme="light"] {
+  --bg: var(--paper);
+  --surface: var(--paper-light);
+  --border: rgb(12 13 16 / 0.12);
+  --text: var(--ink-0);
+  --text-muted: #4A4D55;     /* 7.1:1 on paper */
+  --heading: var(--ink-0);
+  --emphasis: var(--volt-ink);
+  --label: #4A4D55;
+  --label-bg: var(--paper-light);
+  --decor: var(--volt-deep);
+  --logo: var(--ink-0);
+  --btn-bg: var(--volt-ink);
+  --btn-fg: var(--paper);
+  --btn-bg-hover: var(--ink-0);
+  --btn-outline: var(--ink-0);
+  --glass: rgb(247 244 238 / 0.92);
+  --glass-border: rgb(12 13 16 / 0.1);
+  --shadow-soft: 0 1px 0 rgb(12 13 16 / 0.04), 0 22px 44px -26px rgb(12 13 16 / 0.3);
+  --shadow-lift: 0 2px 0 rgb(12 13 16 / 0.04), 0 34px 60px -30px rgb(12 13 16 / 0.4);
+  color-scheme: light;
 }
 
 /* Base */
@@ -223,7 +215,7 @@ a { color: var(--emphasis); text-underline-offset: 3px; }
   color: var(--text-muted);
 }
 
-/* Buttons: Plex Sans 600, 15px. Primary green + vanilla, secondary green outline */
+/* Buttons: Plex Sans 600, 15px. Primary accent fill, secondary outline */
 .btn {
   display: inline-flex;
   align-items: center;

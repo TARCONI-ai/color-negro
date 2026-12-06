@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// Banknote-style guilloche rosette in Light Gold, used as engraving on deep-green surfaces.
+// Banknote-style guilloche rosette in the electric accent, used as engraving on deep surfaces.
 // Generated at build time and served as a static, cacheable file.
 const C = 200;
 const f = (n: number) => n.toFixed(1);
@@ -19,7 +19,7 @@ function rosette(R: number, amp: number, lobes: number, count: number, step: num
   return out;
 }
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#C9A96A" stroke-width="0.6">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#7C8CFF" stroke-width="0.6">
 <g opacity="0.55">${rosette(96, 9, 16, 9, Math.PI / 9)}</g>
 <g opacity="0.4">${rosette(150, 12, 24, 8, Math.PI / 12)}</g>
 <g opacity="0.3"><circle cx="${C}" cy="${C}" r="70"/><circle cx="${C}" cy="${C}" r="182"/><circle cx="${C}" cy="${C}" r="188"/></g>

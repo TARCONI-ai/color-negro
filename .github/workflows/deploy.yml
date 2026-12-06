@@ -13,6 +13,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Project page at https://tarconi-ai.github.io/color-negro/ (see astro.config.mjs)
+      PAGES_BASE: /color-negro
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
