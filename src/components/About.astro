@@ -1,33 +1,143 @@
 ---
+// The story on the about page: intro, career by stages, how I work and life outside work.
 import Icon from './Icon.astro';
 import { site } from '../data/site';
-import { getCopy } from '../data/i18n';
+import { getCopy, getLang, homePath } from '../data/i18n';
 
-const t = getCopy(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const t = getCopy(lang);
+const a = t.about;
 ---
 <section class="section about" id="about" aria-labelledby="about-title">
-  <div class="container inner">
-    <header class="section-head reveal">
-      <span class="eyebrow">{t.about.eyebrow}</span>
-      <h2 id="about-title">{t.about.title}<em>{t.about.titleEm}</em></h2>
+  <div class="container">
+    <header class="intro reveal">
+      <div class="intro-copy">
+        <span class="eyebrow">{a.eyebrow}</span>
+        <h1 id="about-title">{a.title}<em>{a.titleEm}</em></h1>
+        <p class="lead">{a.intro}</p>
+        <p class="links">
+          <a href={site.linkedin} rel="me noopener">LinkedIn <Icon name="arrow-up-right" /></a>
+          <a href={site.github} rel="me noopener">GitHub <Icon name="arrow-up-right" /></a>
+        </p>
+      </div>
+      <figure class="portrait">
+        <img src="/about-jasper.webp" alt={site.name} width="1280" height="853" loading="eager" />
+      </figure>
     </header>
-    <div class="reveal copy">
-      <p>{t.about.text}</p>
-      <p class="links">
-        <a href={site.linkedin} rel="me noopener">LinkedIn <Icon name="arrow-up-right" /></a>
-        <a href={site.github} rel="me noopener">GitHub <Icon name="arrow-up-right" /></a>
-      </p>
+
+    <h2 class="block-title reveal">{a.originTitle}</h2>
+    <ol class="timeline">
+      {a.stages.map((stage) => (
+        <li class="stage reveal">
+          <div class="stage-head">
+            <span class="period">{stage.period}</span>
+            <h3>{stage.title}</h3>
+          </div>
+          <div class="stage-body">
+            {stage.text.map((p) => <p>{p}</p>)}
+            {'roles' in stage && stage.roles && (
+              <ul class="roles">
+                {stage.roles.map((r) => (
+                  <li><strong>{r.head}</strong><span>{r.text}</span></li>
+                ))}
+              </ul>
+            )}
+            {'close' in stage && stage.close && <p class="close">{stage.close}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="extras">
+      <div class="card extra reveal">
+        <h2>{a.methodTitle}</h2>
+        <p>{a.methodText}</p>
+        <a class="btn btn-secondary" href={`${homePath(lang)}#method`}>{a.methodLink} <Icon name="arrow-right" /></a>
+      </div>
+      <div class="card extra reveal">
+        <h2>{a.outsideTitle}</h2>
+        <p>
+          {a.outside.before}<a href={site.book} rel="noopener"><em>{a.outside.book}</em></a>{a.outside.after}
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px clamp(32px, 6vw, 80px); align-items: start; }
-  .inner .section-head { margin-bottom: 0; }
-  .copy { display: grid; gap: 20px; }
-  .copy > p:first-child { font-size: 20px; line-height: 1.6; }
+  .intro {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+    margin-bottom: clamp(72px, 10vw, 128px);
+  }
+  .intro-copy { display: grid; gap: 20px; justify-items: start; }
+  h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1; }
+  h1 em { color: var(--emphasis); }
+  .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; }
   .links { display: flex; gap: 20px; }
   .links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
   .links :global(svg) { width: 14px; height: 14px; }
-  @media (max-width: 900px) { .inner { grid-template-columns: 1fr; } }
+  .portrait {
+    margin: 0;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--border), 0 0 80px -20px color-mix(in srgb, var(--emphasis) 45%, transparent);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+  .block-title { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: clamp(24px, 4vw, 40px); }
+
+  /* Timeline: a line on the left joins the stages */
+  .timeline { list-style: none; padding: 0; margin: 0 0 clamp(64px, 9vw, 112px); }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: 16px clamp(24px, 5vw, 64px);
+    padding: clamp(28px, 4vw, 44px) 0 clamp(28px, 4vw, 44px) 32px;
+    border-left: 1px solid var(--border);
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: calc(clamp(28px, 4vw, 44px) + 6px);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--emphasis);
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+  .stage-head { display: grid; gap: 8px; align-content: start; }
+  .period { font: 400 13px/1.4 var(--font-mono); color: var(--emphasis); letter-spacing: 0.02em; }
+  h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
+  .stage-body { display: grid; gap: 14px; color: var(--text-muted); font-size: 17px; line-height: 1.7; }
+  .roles { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 10px; }
+  .roles li {
+    display: grid;
+    gap: 2px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .roles strong { color: var(--text); font-weight: 600; font-size: 15px; }
+  .close { color: var(--text); font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; }
+
+  .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .extra { display: grid; gap: 14px; justify-items: start; align-content: start; padding: clamp(24px, 3vw, 36px); }
+  .extra h2 { font-size: 28px; }
+  .extra p { color: var(--text-muted); font-size: 17px; line-height: 1.7; }
+  .extra p a { color: var(--emphasis); }
+
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; order: -1; }
+    .stage { grid-template-columns: 1fr; padding-left: 24px; }
+    .extras { grid-template-columns: 1fr; }
+  }
 </style>

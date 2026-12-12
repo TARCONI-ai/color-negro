@@ -1,0 +1,50 @@
+---
+// The about page, rendered once per language by src/pages/{about,es/sobre-mi,nl/over-mij}.astro.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import About from './About.astro';
+import Stack from './Stack.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import { getLang } from '../data/i18n';
+import { site } from '../data/site';
+import { aboutMeta, aboutPath } from '../data/about';
+
+const lang = getLang(Astro.currentLocale);
+const meta = aboutMeta[lang];
+const url = new URL(aboutPath[lang], Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': url,
+  url,
+  name: meta.title,
+  description: meta.description,
+  inLanguage: lang,
+  dateModified: '2026-12-12',
+  mainEntity: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: site.url, jobTitle: 'AI engineer', sameAs: [site.linkedin, site.github] },
+};
+---
+<Base title={meta.title} description={meta.description} alternates={aboutPath} jsonLd={jsonLd}>
+  <Header alternates={aboutPath} />
+  <main id="main" class="about-page">
+    <About />
+    <Stack />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>

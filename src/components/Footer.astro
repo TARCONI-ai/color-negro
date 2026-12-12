@@ -6,6 +6,7 @@ import { getCopy, getLang, homePath, type Lang } from '../data/i18n';
 import { readingPath } from '../data/reading';
 import { blogPath } from '../data/blog';
 import { resourcesPath } from '../data/resources';
+import { aboutPath } from '../data/about';
 import { projectsPath } from '../data/projects';
 
 interface Props {
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href={projectsPath[lang]}>{t.nav.projects}</a></li>
             <li><a href={`${base}#method`}>{t.nav.method}</a></li>
-            <li><a href={`${base}#about`}>{t.nav.about}</a></li>
+            <li><a href={aboutPath[lang]}>{t.nav.about}</a></li>
             <li><a href={blogPath[lang]}>{t.nav.writing}</a></li>
             <li><a href={resourcesPath[lang]}>{t.nav.resources}</a></li>
             <li><a href={readingPath[lang]}>{t.nav.reading}</a></li>

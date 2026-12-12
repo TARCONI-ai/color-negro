@@ -24,6 +24,7 @@ type Project = {
   name: string;
   category: CategoryId;
   home?: boolean; // shown on the home page
+  image?: { src: string; position?: string }; // card image on the home page, from public/
   stack: string[];
   github?: { url: string; label?: 'case' | 'code' };
   appStore?: string;
@@ -118,6 +119,7 @@ export const projects: Project[] = [
     name: 'NFC-huis',
     category: 'apps',
     home: true,
+    image: { src: '/projects/nfc-huis.jpg' },
     stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'GitHub Pages'],
     github: { url: 'https://github.com/TARCONI-ai/nfc-huis' },
     modified: '2026-11-05',
@@ -168,6 +170,7 @@ export const projects: Project[] = [
     name: 'OpoGenius',
     category: 'apps',
     home: true,
+    image: { src: '/projects/opogenius.jpg', position: 'center top' },
     stack: ['Swift', 'SwiftUI', 'Xcode', 'Claude'],
     github: { url: 'https://github.com/TARCONI-ai/opogenius-case-study', label: 'case' },
     appStore: 'https://apps.apple.com/app/id6772936773',
@@ -219,6 +222,7 @@ export const projects: Project[] = [
     name: 'Silbo',
     category: 'ai',
     home: true,
+    image: { src: '/projects/silbo.jpg' },
     stack: ['Swift', 'Ollama', 'gemma4 (12b-mlx)', 'SpeechTranscriber'],
     modified: '2026-11-05',
     copy: {
@@ -267,7 +271,6 @@ export const projects: Project[] = [
     slug: 'ai-overviews-writer',
     name: 'ai-overviews-writer',
     category: 'ai',
-    home: true,
     stack: ['Agent Skills', 'Markdown'],
     github: { url: 'https://github.com/TARCONI-ai/skills/tree/main/ai-overviews-writer' },
     resource: {

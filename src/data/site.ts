@@ -8,6 +8,7 @@ export const site = {
   email: 'jaspervpl@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jasper-van-puffelen-lopez/',
   github: 'https://github.com/TARCONI-ai',
+  book: 'https://www.amazon.es/dp/B0D9TY45QB', // Estoy muerto vivo
 };
 
 // Page <title>: adds the name when it still fits in a search result (about 65 characters)

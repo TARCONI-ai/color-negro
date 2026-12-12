@@ -65,6 +65,24 @@ export const es: Copy = {
       { title: 'Comprobación', text: 'Compilar no es validar. En NFC-huis, 37 tests cubren la lógica de la app.' },
     ],
   },
+  flow: {
+    eyebrow: 'Cómo trabajo',
+    title: 'Del problema ',
+    titleEm: 'al producto.',
+    lead: 'Siete pasos. Baja despacio: el aura de arriba hace el recorrido contigo.',
+    progress: 'Paso',
+    cta: 'Cuéntame tu problema',
+    labels: { core: 'LLM', spec: 'spec.md', docs: 'README.md', release: 'v1.0' },
+    steps: [
+      { label: 'El problema', title: 'Todo empieza ', titleEm: 'con un problema.', text: 'No con una herramienta ni con un modelo. Escucho qué falla, a quién le duele y cuánto cuesta no arreglarlo.' },
+      { label: 'La mirada de marketing', title: 'Primero, ', titleEm: 'el usuario.', text: 'Vengo de cuatro años de marketing y SEO. Por eso pienso en quién lo va a usar antes de pensar en cómo se construye.' },
+      { label: 'La estrategia', title: 'Un plan ', titleEm: 'antes que un prompt.', text: 'Defino el objetivo, el alcance y cómo sabremos que funciona. Después elijo la plataforma y, por último, el modelo.' },
+      { label: 'La IA, con control', title: 'IA, con las ', titleEm: 'riendas puestas.', text: 'Integro modelos y skills con límites claros: qué pueden hacer, qué no deben hacer nunca y quién revisa lo que entregan.' },
+      { label: 'De la spec a producción', title: 'De la spec ', titleEm: 'a producción.', text: 'La spec dice qué se construye y cómo sabré que funciona. La IA escribe gran parte del código; yo lo reviso y lo compruebo. Compilar no es validar.' },
+      { label: 'La documentación', title: 'Que lo sepan usar ', titleEm: 'sin mí.', text: 'Cada herramienta sale con su manual: cómo se usa, qué hacer cuando falla y cómo cambiarla. La documentación es parte del producto.' },
+      { label: 'La entrega', title: 'Problema resuelto. ', titleEm: 'Producto entregado.', text: 'En producción y con usuarios reales. Como OpoGenius en el App Store o NFC-huis en casa de mis abuelos.' },
+    ],
+  },
 
   stack: {
     eyebrow: 'Stack',
@@ -78,7 +96,54 @@ export const es: Copy = {
     eyebrow: 'Sobre mí',
     title: 'Quién ',
     titleEm: 'soy.',
-    text: 'Soy canario y vivo en los Países Bajos. Pasé cuatro años en marketing y SEO, y por eso empiezo por el usuario. Hoy soy AI engineer en NOBRAINERS. Aquí cuento cómo trabajo y lo que sale mal por el camino.',
+    intro: 'Soy Jasper van Puffelen López, AI engineer en NOBRAINERS. Llevo la IA a producción con método: empiezo por el usuario, escribo la spec antes que el prompt y reviso lo que la IA entrega. Nací en los Países Bajos, me crié en Gran Canaria y hoy vivo otra vez en los Países Bajos. Trabajo en español, neerlandés e inglés.',
+    originTitle: 'De dónde vengo',
+    stages: [
+      {
+        period: '2021-2024',
+        title: 'Marketing y SEO',
+        text: [
+          'Estudié Marketing en la Universidad Rey Juan Carlos, con un Erasmus en la University of Vaasa (Finlandia). Después hice dos másteres: Marketing Digital en la Complutense y SEO Avanzado en Webpositer.',
+        ],
+        roles: [
+          { head: '2021-2022 · Silk Marketing, Las Palmas', text: 'Asistente de marketing digital. Ese año abrí jaspervpl.com.' },
+          { head: '2022-2024 · Amvos Digital, hoy Nifty Export', text: 'Consultor de marketing internacional y SEO, en remoto.' },
+        ],
+        close: 'Cuatro años mirando qué busca la gente, qué necesita y cómo se mide. Por eso hoy, antes de elegir un modelo, pregunto quién lo va a usar.',
+      },
+      {
+        period: '2024-2025',
+        title: 'Estudiar y construir con IA',
+        text: [
+          'Fue mi etapa de más estudio. Escribí mi primer artículo sobre IA en 2022, y en 2025 el blog ya giraba alrededor de ella. Creé mis propios GPT, monté automatizaciones con Make y dibujé el primer prototipo de OpoGenius. En 2025 también me mudé a los Países Bajos.',
+        ],
+      },
+      {
+        period: '2025-2026',
+        title: 'Growth Tribe',
+        text: [
+          'Content & AI marketing specialist. Construí un agente de contenido con IA y un juego para medir cómo adopta la IA un equipo.',
+          'En paralelo terminé OpoGenius, una app de estudio para opositores que hice en Swift dirigiendo a Claude y publiqué en el App Store en 2026. También me certifiqué en Claude Code in Action (Anthropic) y en SEO naar GEO (Beeckestijn).',
+        ],
+      },
+      {
+        period: 'Desde agosto de 2026',
+        title: 'NOBRAINERS',
+        text: [
+          'AI engineer en La Haya. Llevo herramientas de IA de la idea a producción, con spec, revisión y documentación para quien las va a usar.',
+          'Fuera del trabajo sigo construyendo: NFC-huis para mis abuelos, Silbo para dictar en local en mi Mac y skills de código abierto.',
+        ],
+      },
+    ],
+    methodTitle: 'Cómo trabajo',
+    methodText: 'Siete pasos, del problema al producto.',
+    methodLink: 'Ver los siete pasos',
+    outsideTitle: 'Fuera del trabajo',
+    outside: {
+      before: 'Hice el Camino de Santiago desde Sarria con cuatro amigos y lo conté en un libro: ',
+      book: 'Estoy muerto vivo',
+      after: ', en Amazon. También leo mucho (Goodreads), veo cine (Letterboxd) y sigo la Fórmula 1.',
+    },
   },
 
   writing: {

@@ -5,6 +5,7 @@ import { languages, getLang, getCopy, homePath, type Lang } from '../data/i18n';
 import { blogPath } from '../data/blog';
 import { readingPath } from '../data/reading';
 import { resourcesPath } from '../data/resources';
+import { aboutPath } from '../data/about';
 import { categoryIds, projectLabels, projects, projectsPath } from '../data/projects';
 
 const lang = Astro.props.lang ?? getLang(Astro.currentLocale);
@@ -25,7 +26,7 @@ const base = Astro.url.pathname === home ? '' : home;
 const nav = [
   { id: 'projects', href: projectsPath[lang] },
   { id: 'method', href: `${base}#method`, spy: true },
-  { id: 'about', href: `${base}#about`, spy: true },
+  { id: 'about', href: aboutPath[lang] },
   { id: 'writing', href: blogPath[lang] },
   { id: 'resources', href: resourcesPath[lang] },
   { id: 'reading', href: readingPath[lang] },
